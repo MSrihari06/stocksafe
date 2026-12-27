@@ -1,0 +1,47 @@
+{
+  "name": "stocksafe-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Event-driven order and payment platform for limited-stock sales.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "typecheck": "tsc -b --pretty false && tsc -p tsconfig.tests.json --noEmit --pretty false",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "migrate": "npm run migrate --workspace=@stocksafe/auth && npm run migrate --workspace=@stocksafe/inventory-service && npm run migrate --workspace=@stocksafe/order-service && npm run migrate --workspace=@stocksafe/payment-service",
+    "dlq:replay": "node packages/common/dist/cli/replayDlq.js",
+    "dev:auth": "npm run dev --workspace=@stocksafe/auth",
+    "dev:gateway": "npm run dev --workspace=@stocksafe/gateway",
+    "dev:inventory": "npm run dev --workspace=@stocksafe/inventory-service",
+    "dev:order": "npm run dev --workspace=@stocksafe/order-service",
+    "dev:payment": "npm run dev --workspace=@stocksafe/payment-service",
+    "dev:local": "node scripts/run-local.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@eslint/js": "^9.22.0",
+    "@types/node": "^22.13.10",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^3.0.9"
+  }
+}

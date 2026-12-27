@@ -1,0 +1,12 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/common" },
+    { "path": "./packages/events" },
+    { "path": "./services/gateway" },
+    { "path": "./services/auth" },
+    { "path": "./services/order" },
+    { "path": "./services/inventory" },
+    { "path": "./services/payment" }
+  ]
+}
